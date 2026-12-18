@@ -92,6 +92,7 @@ class ManualController extends Controller
                     ['Open submission detail', 'Click Detail to open the side panel with metadata, download link, and inline PDF preview when the file is a PDF.'],
                     ['Update submission status', 'Choose a status in the detail panel and press Update Status; confirm the prompt to save.'],
                     ['Download submission file', 'Use Download File in the detail panel. Non-PDF files show a Download To View fallback.'],
+                    ['Private submission files', 'Submission attachments are stored in private storage outside the public web root. Only the uploading client and admins can access them through authenticated routes.'],
                 ],
             ],
             [

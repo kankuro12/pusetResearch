@@ -9,31 +9,38 @@ use Illuminate\Support\Facades\Storage;
 
 class FileController extends Controller
 {
-    // public function index(Request $request){
-    //     $filename=urldecode($request->filename);
-    //     if (!Storage::exists($filename)) {
-    //         abort(404);
-    //     }
-    //     $mimeType = Storage::mimeType($filename);
-    //     return response()->file(storage_path('app/'.$filename), ['Content-Type' => $mimeType]);
-    // }
-
-    public function index($id){
-        $file=DB::table('files')->where('id',$id)->first();
-        if($file==null){
-            abort(404);
-        }
-        $relativePath = 'submissions'. DIRECTORY_SEPARATOR . $file->path; // Path relative to the storage disk
-        $fullPath = storage_path($relativePath);
-
-        if (!file_exists($fullPath)) {
+    /**
+     * Admin-only download/preview for private submission files.
+     * Route is protected by role:0 middleware.
+     */
+    public function index($id)
+    {
+        $file = DB::table('files')->where('id', $id)->first();
+        if ($file == null) {
             abort(404);
         }
 
-        $mimeType = mime_content_type($fullPath);
+        $path = $this->safePath($file->path);
+        if ($path === null || !Storage::disk('sub')->exists($path)) {
+            abort(404);
+        }
+
+        $fullPath = Storage::disk('sub')->path($path);
+        $mimeType = Storage::disk('sub')->mimeType($path) ?: 'application/octet-stream';
+        $filename = basename($path);
 
         return response()->file($fullPath, [
-            'Content-Type' => $mimeType
+            'Content-Type' => $mimeType,
+            'Content-Disposition' => 'inline; filename="' . $filename . '"',
         ]);
+    }
+
+    private function safePath(?string $path): ?string
+    {
+        $path = ltrim((string) $path, '/\\');
+        if ($path === '' || str_contains($path, '..') || str_contains($path, "\0")) {
+            return null;
+        }
+        return $path;
     }
 }

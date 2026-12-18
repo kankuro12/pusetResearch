@@ -44,6 +44,7 @@
         <hr>
         <ul class="text-danger">
             <li> Attachment should be pdf or word document.</li>
+            <li> Your file is stored privately. Only you and the admin can access it.</li>
         </ul>
     </div>
 

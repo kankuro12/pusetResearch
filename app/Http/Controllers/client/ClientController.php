@@ -10,27 +10,47 @@ use Illuminate\Support\Facades\Storage;
 
 class ClientController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return view('client.index');
     }
 
-    public function file($id){
-        $file=DB::table('files')->where('id',$id)->where('user_id',Auth::id())->first();
-        if($file==null){
+    /**
+     * Private submission file for the uploader only.
+     * Route is protected by role:1 middleware; ownership is checked below.
+     */
+    public function file($id)
+    {
+        $file = DB::table('files')
+            ->where('id', $id)
+            ->where('user_id', Auth::id())
+            ->first();
+
+        if ($file == null) {
             abort(404);
         }
-        $relativePath = 'submissions'. DIRECTORY_SEPARATOR . $file->path; // Path relative to the storage disk
-        $fullPath = storage_path($relativePath);
 
-        if (!file_exists($fullPath)) {
+        $path = $this->safePath($file->path);
+        if ($path === null || !Storage::disk('sub')->exists($path)) {
             abort(404);
         }
 
-        $mimeType = mime_content_type($fullPath);
+        $fullPath = Storage::disk('sub')->path($path);
+        $mimeType = Storage::disk('sub')->mimeType($path) ?: 'application/octet-stream';
+        $filename = basename($path);
 
         return response()->file($fullPath, [
             'Content-Type' => $mimeType,
-            'Content-Disposition' => 'attachment; filename="' . $file->path . '"',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
         ]);
+    }
+
+    private function safePath(?string $path): ?string
+    {
+        $path = ltrim((string) $path, '/\\');
+        if ($path === '' || str_contains($path, '..') || str_contains($path, "\0")) {
+            return null;
+        }
+        return $path;
     }
 }

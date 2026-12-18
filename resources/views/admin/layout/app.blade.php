@@ -73,7 +73,10 @@
             noteBar.find('[data-toggle]').each(function() {
                 $(this).attr('data-bs-toggle', $(this).data('toggle')).removeAttr('data-toggle');
             });
-            $('#@yield('active')').addClass('active');
+            var activeNavId = @json($__env->yieldContent('active'));
+            if (activeNavId) {
+                $('#' + activeNavId).addClass('active');
+            }
             $('.tool-bar .btn').addClass('btn-sm');
         });
 

@@ -103,7 +103,10 @@
                 tabsize: 2,
                 height: 200,
             });
-            $('#@yield('active')').addClass('active');
+            var activeNavId = @json($__env->yieldContent('active'));
+            if (activeNavId) {
+                $('#' + activeNavId).addClass('active');
+            }
             $('.tool-bar .btn').addClass('btn-sm');
         });
     </script>

@@ -45,7 +45,7 @@ class SettingController extends Controller
 
                 Cache::forget('generallayouts');
 
-                file_put_contents(resource_path('views/front/cache/meta.blade.php'),view('admin.templete.meta',compact('generalLayout'))->render());
+                self::metaRender();
 
         }
         return redirect()->back()->with('success', 'successfully added');
@@ -67,8 +67,7 @@ class SettingController extends Controller
             $policy->description = $request->description;
             $policy->save();
         }
-        $policies = Policies::get();
-        file_put_contents(resource_path('views/front/cache/policy.blade.php'),view('admin.templete.poilcy',compact('policies'))->render());
+        self::policyRender();
         return redirect()->back()->with('success','Successfully Added');
     }
     public function policy_edit(Request $request, $policy_id)
@@ -81,8 +80,7 @@ class SettingController extends Controller
             $policy->description = $request->description;
             $policy->save();
         }
-        $policies = Policies::get();
-        file_put_contents(resource_path('views/front/cache/policy.blade.php'),view('admin.templete.poilcy',compact('policies'))->render());
+        self::policyRender();
 
     }
     public function policy_del($policy_id)
@@ -132,6 +130,16 @@ class SettingController extends Controller
         About::where('id', $about_id)->delete();
         self::aboutRender();
         return redirect()->back()->with('success', 'successfully deleted');
+    }
+
+    public static function metaRender(){
+        $generalLayout = Generallayout::first() ?? new Generallayout();
+        file_put_contents(resource_path('views/front/cache/meta.blade.php'),view('admin.templete.meta',compact('generalLayout'))->render());
+    }
+
+    public static function policyRender(){
+        $policies = DB::table('policies')->get();
+        file_put_contents(resource_path('views/front/cache/policy.blade.php'),view('admin.templete.poilcy',compact('policies'))->render());
     }
 
     public static function aboutRender(){
@@ -189,7 +197,7 @@ class SettingController extends Controller
     public function render(){
         $title = Associatetitle::first()??((object)['title'=>'']);
         $associates = Associate::get();
-        file_put_contents(resource_path('views/front/cache/sidebar.blade.php'), view('admin.templete.sidebar', compact('title', 'associates')));
+        file_put_contents(resource_path('views/front/cache/sidebar.blade.php'), view('admin.templete.sidebar', compact('title', 'associates'))->render());
     }
     public function addAsso(Request $request)
     {

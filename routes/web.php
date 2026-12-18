@@ -3,10 +3,12 @@
 use App\Http\Controllers\admin\AuthorController;
 use App\Http\Controllers\admin\BoardMessageController;
 use App\Http\Controllers\admin\BookController;
+use App\Http\Controllers\admin\CrossrefController;
 use App\Http\Controllers\admin\ContactController;
 use App\Http\Controllers\admin\FaqController;
 use App\Http\Controllers\admin\FileController;
 use App\Http\Controllers\admin\GuidelineController;
+use App\Http\Controllers\admin\ManualController;
 use App\Http\Controllers\admin\SettingController;
 use App\Http\Controllers\admin\SubmissionController;
 use App\Http\Controllers\admin\TeamController;
@@ -192,6 +194,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
             // Admin: user detail
             Route::get('{id}', [\App\Http\Controllers\admin\UserVerificationController::class, 'show'])->name('show');
+        });
+
+        // Crossref DOI publishing routes
+        Route::prefix('crossref')->name('crossref.')->group(function () {
+            Route::post('deposit/{article_id}', [CrossrefController::class, 'depositArticle'])->name('deposit');
+            Route::get('status/{article_id}', [CrossrefController::class, 'checkStatus'])->name('status');
+        });
+
+        // Admin manual
+        Route::get('manual', [ManualController::class, 'index'])->name('manual.index');
+
+        // Admin MCP access tokens
+        Route::prefix('mcp-tokens')->name('mcp-tokens.')->group(function () {
+            Route::get('', [\App\Http\Controllers\admin\McpTokenController::class, 'index'])->name('index');
+            Route::post('', [\App\Http\Controllers\admin\McpTokenController::class, 'store'])->name('store');
+            Route::post('{id}/revoke', [\App\Http\Controllers\admin\McpTokenController::class, 'revoke'])->name('revoke');
+            Route::post('{id}/activate', [\App\Http\Controllers\admin\McpTokenController::class, 'activate'])->name('activate');
+            Route::delete('{id}', [\App\Http\Controllers\admin\McpTokenController::class, 'destroy'])->name('destroy');
         });
     });
 });

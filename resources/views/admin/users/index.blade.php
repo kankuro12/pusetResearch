@@ -1,30 +1,36 @@
 @extends('admin.layout.app')
+@section('header-Links')
+    <a href="{{ route('admin.users.index') }}">Users</a>
+@endsection
+@section('active', 'users')
 
 @section('css')
     @include('admin.layout.datatable')
 @endsection
 
 @section('content')
-    <div class="card">
+    <div class="card admin-card">
         <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center">
-                <h4>All Users</h4>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h4 class="mb-0">All Users</h4>
                 <a href="{{ route('admin.users.create') }}" class="btn btn-sm btn-success">Create User</a>
             </div>
-            <table id="users-table" class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Submissions</th>
-                        <th>Verified</th>
-                        <th>Created</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
+            <div class="table-responsive">
+                <table id="users-table" class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Submissions</th>
+                            <th>Verified</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
         </div>
     </div>
 

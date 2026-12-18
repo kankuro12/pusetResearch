@@ -31,12 +31,14 @@
 
                         </div>
                     @endforeach
-                    <div class="doi">
-                        <strong>DOI:</strong>
-                        <a href="{{ $article->doi }}">
-                            <span class="doi_value">{{ $article->doi }}</span>
-                        </a>
-                    </div>
+                    @if (!empty($article->doi))
+                        <div class="doi">
+                            <strong>DOI:</strong>
+                            <a href="{{ doiUrl($article->doi) }}">
+                                <span class="doi_value">{{ $article->doi }}</span>
+                            </a>
+                        </div>
+                    @endif
                     <div class="tags">
                         <strong>Tags : </strong> {{$article->tags}}
                     </div>

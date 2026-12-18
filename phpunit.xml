@@ -29,5 +29,11 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="CROSSREF_MODE" value="sandbox"/>
+        <env name="CROSSREF_USERNAME" value="test_user"/>
+        <env name="CROSSREF_PASSWORD" value="test_password"/>
+        <env name="CROSSREF_DEPOSITOR_NAME" value="Test Depositor"/>
+        <env name="CROSSREF_DEPOSITOR_EMAIL" value="test@example.com"/>
+        <env name="CROSSREF_DOI_PREFIX" value="10.5555"/>
     </php>
 </phpunit>

@@ -14,6 +14,26 @@ function vasset($file)
     return asset($file) . "?v=" . config('app.version');
 }
 
+function doiUrl($doi)
+{
+    $doi = trim((string) $doi);
+
+    if ($doi === '') {
+        return '';
+    }
+
+    // Already has a domain/scheme, e.g. https://doi.org/10.1234/abc
+    if (preg_match('#^[a-z][a-z0-9+.-]*://#i', $doi) || str_starts_with($doi, '//')) {
+        return $doi;
+    }
+
+    // Strip "doi:" prefix and bare "doi.org/" host, then add the domain.
+    $doi = preg_replace('#^doi:#i', '', $doi);
+    $doi = preg_replace('#^(dx\.)?doi\.org/#i', '', $doi);
+
+    return 'https://doi.org/' . ltrim($doi, '/');
+}
+
 function isGet()
 {
     return request()->getMethod() == 'GET';

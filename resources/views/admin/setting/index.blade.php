@@ -16,7 +16,7 @@
         <div class="row p-2 mb-1">
             <div class="col-md-12 ">
                 <strong> General Setting</strong>
-                <div class="mt-2" style="display: flex; column-gap: 30px">
+                <div class="mt-2 admin-quick-links">
                     <a class="link" href="{{ route('admin.setting.policy.policy_index') }}">Policy</a>
                     <a class="link" href="{{ route('admin.setting.about.about_index') }}">About</a>
                     <a class="link" href="{{ route('admin.guideline.index')}}">Guidelines</a>
@@ -29,7 +29,7 @@
         <div class="row p-2 mb-1">
             <div class="col-md-12">
                 <strong>Other setting</strong>
-                <div class="mt-2" style="display: flex; column-gap: 30px">
+                <div class="mt-2 admin-quick-links">
                     <a class="link" href="{{route('admin.setting.contact.index')}}">Contact</a>
                     <a class="link" href="{{route('admin.setting.generalLayout.general_index')}}">General Layout</a>
                     <a class="link" href="{{route('admin.popup.index')}}">Manage Popup</a>

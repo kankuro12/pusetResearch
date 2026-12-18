@@ -1,4 +1,8 @@
 @foreach($popups as $popup)
+    @php
+        $popupLink = $popup->resolvedLink();
+        $popupInternal = $popup->effectiveLinkType() === \App\Models\Popup::LINK_INTERNAL;
+    @endphp
     <!-- Bootstrap modal for popup {{ $popup->id }} -->
     <div class="modal fade site-popup-modal" id="sitePopupModal{{ $popup->id }}" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -12,17 +16,17 @@
                             <source media="(max-width:600px)" srcset="{{ asset($popup->mobile_image) }}">
                         @endif
                         @if(!empty($popup->desktop_image))
-                            <img src="{{ asset($popup->desktop_image) }}" alt="popup" class="img-fluid site-popup-img" style="cursor:pointer;" data-link="{{ $popup->link }}">
+                            <img src="{{ asset($popup->desktop_image) }}" alt="popup" class="img-fluid site-popup-img" style="cursor:{{ $popupLink !== '' ? 'pointer' : 'default' }};" data-link="{{ $popupLink }}" data-internal="{{ $popupInternal ? '1' : '0' }}">
                         @else
                             @if(!empty($popup->mobile_image))
-                                <img src="{{ asset($popup->mobile_image) }}" alt="popup" class="img-fluid site-popup-img" style="cursor:pointer;" data-link="{{ $popup->link }}">
+                                <img src="{{ asset($popup->mobile_image) }}" alt="popup" class="img-fluid site-popup-img" style="cursor:{{ $popupLink !== '' ? 'pointer' : 'default' }};" data-link="{{ $popupLink }}" data-internal="{{ $popupInternal ? '1' : '0' }}">
                             @endif
                         @endif
                     </picture>
                 </div>
-                @if(!empty($popup->link))
+                @if($popupLink !== '')
                 <div class="modal-footer justify-content-center border-0">
-                    <a href="{{ $popup->link }}" target="_blank" class="btn btn-primary">Go to link</a>
+                    <a href="{{ $popupLink }}" target="{{ $popupInternal ? '_self' : '_blank' }}" class="btn btn-primary">Go to link</a>
                 </div>
                 @endif
             </div>
@@ -51,13 +55,17 @@
             if(modals.length > 0) showNext();
         }
 
-        // Click on popup image opens the configured link in a new tab
+        // Click on popup image opens the configured link (same tab for internal, new tab for custom)
         document.addEventListener('click', function(e){
             const img = e.target.closest('.site-popup-img');
             if(img && img.dataset.link){
                 const link = img.dataset.link;
                 if(link && link.trim() !== ''){
-                    window.open(link, '_blank');
+                    if(img.dataset.internal === '1'){
+                        window.location.href = link;
+                    } else {
+                        window.open(link, '_blank');
+                    }
                 }
             }
         });

@@ -17,6 +17,7 @@
                         <th>Title</th>
                         <th>Artical Type</th>
                         <th>DOI</th>
+                        <th>Crossref DOI</th>
                         <th>Tags</th>
                         <th>Abstract</th>
                         <th>manage</th>
@@ -40,11 +41,11 @@
                         searchable: true
                     },
                     {
-                        targets: [2, 3, 4],
+                        targets: [2, 3, 4, 5],
                         searchable: false
                     },
                     {
-                        targets: [5],
+                        targets: [6],
                         orderable: false
                     }
                 ],
@@ -61,6 +62,32 @@
                     },
                     {
                         data: 'doi'
+                    },
+                    {
+                        data: null,
+                        render: function(data, type, row) {
+                            let statusBadge = '';
+                            let actionButton = '';
+                            
+                            const status = data.crossref_status || 'not_submitted';
+                            const errorMsg = data.crossref_error ? data.crossref_error.replace(/"/g, '&quot;') : '';
+
+                            if (status === 'success') {
+                                statusBadge = '<span class="badge bg-success">Registered</span>';
+                            } else if (status === 'queued') {
+                                statusBadge = '<span class="badge bg-warning text-dark">Queued</span>';
+                                const statusURL = "{{ route('admin.crossref.status', ['article_id' => 'xxx']) }}".replace('xxx', data.id);
+                                actionButton = `<a href="${statusURL}" class="btn btn-sm btn-info ms-1">Check Status</a>`;
+                            } else if (status === 'failed') {
+                                statusBadge = `<span class="badge bg-danger" title="${errorMsg}" style="cursor:help" data-bs-toggle="tooltip">Failed</span>`;
+                                actionButton = `<button onclick="depositDoi(${data.id})" class="btn btn-sm btn-warning ms-1">Retry</button>`;
+                            } else {
+                                statusBadge = '<span class="badge bg-secondary">Not Registered</span>';
+                                actionButton = `<button onclick="depositDoi(${data.id})" class="btn btn-sm btn-success ms-1">Deposit DOI</button>`;
+                            }
+                            
+                            return `<div class="d-flex align-items-center">${statusBadge} ${actionButton}</div>`;
+                        }
                     },
                     {
                         data: 'tags'
@@ -82,6 +109,21 @@
                 ],
             })
         });
+
+        function depositDoi(id) {
+            if (confirm('Are you sure you want to deposit this article to Crossref?')) {
+                var form = $('<form>', {
+                    'action': "{{ route('admin.crossref.deposit', ['article_id' => 'xxx']) }}".replace('xxx', id),
+                    'method': 'POST'
+                }).append($('<input>', {
+                    'name': '_token',
+                    'value': "{{ csrf_token() }}",
+                    'type': 'hidden'
+                }));
+                $('body').append(form);
+                form.submit();
+            }
+        }
 
         function getUrls(id, book_id) {
             const editURL = "{{ route('admin.book.article.editArticle', ['book_id' => 'xxx_id', 'article_id' => 'xyz']) }}";

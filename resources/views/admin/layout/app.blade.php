@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="stylesheet" href="{{ asset('asset/back/plugins/drophify/css/dropify.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('asset/back/css/index.css') }}">
+    <link rel="stylesheet" href="{{ asset('asset/back/css/index.css') }}?v={{ filemtime(public_path('asset/back/css/index.css')) }}">
     @php
         $general = getGeneralLayout();
     @endphp
@@ -17,25 +17,32 @@
 </head>
 
 <body>
-    <div class="row m-0">
-        <div class="col-md-2 p-0">
-            @include('admin.sidebar')
-        </div>
-        <div class="col-md-10 p-0">
-            <div class="d-flex shadow bg-white align-items-center py-3 px-3 justify-content-between">
-                <div class="dashboard-link">
-                    <a href="{{ route('admin.index') }}">Dashboard</a>
-                    @yield('header-Links')
+    <div class="admin-layout">
+        @include('admin.sidebar')
+        <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+
+        <div class="admin-main">
+            <header class="admin-topbar d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2 admin-topbar-left">
+                    <button type="button" class="admin-menu-toggle d-lg-none" id="adminSidebarToggle" aria-label="Open navigation" aria-controls="adminSidebar" aria-expanded="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="dashboard-link">
+                        <a href="{{ route('admin.index') }}">Dashboard</a>
+                        @yield('header-Links')
+                    </div>
                 </div>
                 <div class="tool-bar">
                     @yield('toolbar')
                 </div>
-            </div>
-            <div class="p-3">
+            </header>
+
+            <main class="admin-content">
                 @yield('content')
-            </div>
+            </main>
         </div>
     </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
         integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
@@ -64,11 +71,43 @@
             });
             var noteBar = $('.note-toolbar');
             noteBar.find('[data-toggle]').each(function() {
-                $(this).attr('data-bs-toggle', $(this).attr('data-toggle')).removeAttr('data-toggle');
+                $(this).attr('data-bs-toggle', $(this).data('toggle')).removeAttr('data-toggle');
             });
             $('#@yield('active')').addClass('active');
             $('.tool-bar .btn').addClass('btn-sm');
         });
+
+        (function() {
+            var sidebar = document.getElementById('adminSidebar');
+            var backdrop = document.getElementById('adminSidebarBackdrop');
+            var toggle = document.getElementById('adminSidebarToggle');
+            var closeBtn = document.getElementById('adminSidebarClose');
+            if (!sidebar) return;
+
+            function openSidebar() {
+                sidebar.classList.add('open');
+                if (backdrop) backdrop.classList.add('show');
+                document.body.classList.add('admin-sidebar-open');
+                if (toggle) toggle.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                if (backdrop) backdrop.classList.remove('show');
+                document.body.classList.remove('admin-sidebar-open');
+                if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            }
+
+            if (toggle) toggle.addEventListener('click', openSidebar);
+            if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+            if (backdrop) backdrop.addEventListener('click', closeSidebar);
+            sidebar.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', closeSidebar);
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeSidebar();
+            });
+        })();
     </script>
 </body>
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\client;
 
 use App\Http\Controllers\Controller;
+use App\Models\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +13,26 @@ class ClientController extends Controller
 {
     public function index()
     {
-        return view('client.index');
+        $user = Auth::user();
+        $client = Client::where('user_id', $user->id)->first();
+
+        $base = fn () => DB::table('submissions')
+            ->where('user_id', $user->id)
+            ->where('canceled', 0);
+
+        $stats = [
+            'total' => $base()->count(),
+            'pending' => $base()->where('status', 0)->count(),
+            'review' => $base()->where('status', 1)->count(),
+            'accepted' => $base()->where('status', 3)->count(),
+        ];
+
+        $submissions = $base()
+            ->orderByDesc('created_at')
+            ->limit(5)
+            ->get(['id', 'title', 'status', 'description', 'file_id', 'created_at']);
+
+        return view('client.index', compact('user', 'client', 'submissions', 'stats'));
     }
 
     /**

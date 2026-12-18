@@ -23,6 +23,7 @@ class PopupController extends Controller
             $row = (array) $popup;
             $row['link_type'] = $model->effectiveLinkType();
             $row['resolved_link'] = $model->resolvedLink();
+            $row['button_label'] = $model->buttonLabel();
             return $row;
         });
 
@@ -46,6 +47,7 @@ class PopupController extends Controller
         }
         $popup->link_type = $data['link_type'];
         $popup->link = $data['link'];
+        $popup->link_text = $data['link_text'];
         $popup->active = $request->has('active') ? 1 : 0;
         $popup->save();
 
@@ -71,6 +73,7 @@ class PopupController extends Controller
         }
         $popup->link_type = $data['link_type'];
         $popup->link = $data['link'];
+        $popup->link_text = $data['link_text'];
         $popup->active = $request->has('active') ? 1 : 0;
         $popup->save();
 
@@ -117,6 +120,7 @@ class PopupController extends Controller
                     }
                 }
             }],
+            'link_text' => ['nullable', 'string', 'max:100'],
         ]);
 
         if ($validator->fails()) {
@@ -126,13 +130,15 @@ class PopupController extends Controller
 
         $type = (string) $request->input('link_type', Popup::LINK_NONE);
         $link = trim((string) $request->input('link', ''));
+        $linkText = trim((string) $request->input('link_text', ''));
 
         if ($type === Popup::LINK_NONE || $link === '') {
             $type = Popup::LINK_NONE;
             $link = '';
+            $linkText = '';
         }
 
-        return ['link_type' => $type, 'link' => $link];
+        return ['link_type' => $type, 'link' => $link, 'link_text' => $linkText];
     }
 
     public static function cache()

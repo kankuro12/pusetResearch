@@ -52,6 +52,9 @@
                                                 <span class="badge bg-primary">Custom</span>
                                             @endif
                                             <a href="{{ $resolved }}" target="_blank" rel="noopener" class="d-block mt-1">{{ $resolved }}</a>
+                                            @if($popupModel->buttonLabel() !== '')
+                                                <small class="text-muted d-block mt-1">Button: {{ $popupModel->buttonLabel() }}</small>
+                                            @endif
                                         @endif
                                     </td>
                                     <td>

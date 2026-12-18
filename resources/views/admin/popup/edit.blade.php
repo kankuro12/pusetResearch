@@ -13,6 +13,7 @@
             $currentLink = trim((string) ($popup->link ?? ''));
             $linkType = old('link_type', $effectiveType);
             $link = old('link', $currentLink);
+            $linkText = old('link_text', $popup->link_text ?? '');
             if ($linkType === 'internal' && !in_array($link, array_values(\App\Models\Popup::internalLinks()), true)) {
                 $link = '';
             }
@@ -33,7 +34,7 @@
                     </div>
                 </div>
 
-                @include('admin.popup._link_fields', ['linkType' => $linkType, 'link' => $link])
+                @include('admin.popup._link_fields', ['linkType' => $linkType, 'link' => $link, 'linkText' => $linkText])
 
                 <div class="col-md-4">
                     <div class="form-group">

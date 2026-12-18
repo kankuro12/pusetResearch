@@ -2,6 +2,7 @@
     $internalLinks = \App\Models\Popup::internalLinks();
     $linkType = $linkType ?? \App\Models\Popup::LINK_NONE;
     $link = $link ?? '';
+    $linkText = $linkText ?? '';
 @endphp
 
 <div class="col-md-8">
@@ -31,6 +32,13 @@
         <small class="text-muted">Use a full http(s) URL or a local path starting with /.</small>
     </div>
 
+    <div class="mb-3" id="link_text_wrap" style="display: none;">
+        <label for="popup_link_text">Button text (optional)</label>
+        <input type="text" name="link_text" id="popup_link_text" class="form-control" maxlength="100"
+            value="{{ $linkText }}" placeholder="Leave empty for automatic text">
+        <small class="text-muted">Shown on the popup button. Leave empty to use destination-based text automatically.</small>
+    </div>
+
     <input type="hidden" name="link" id="popup_link" value="">
 </div>
 
@@ -39,6 +47,8 @@
         var typeSelect = document.getElementById('link_type');
         var internalWrap = document.getElementById('internal_link_wrap');
         var customWrap = document.getElementById('custom_link_wrap');
+        var textWrap = document.getElementById('link_text_wrap');
+        var textInput = document.getElementById('popup_link_text');
         var internalSelect = document.getElementById('internal_link_choice');
         var customInput = document.getElementById('custom_link_value');
         var hidden = document.getElementById('popup_link');
@@ -47,6 +57,8 @@
             var type = typeSelect.value;
             internalWrap.style.display = type === 'internal' ? '' : 'none';
             customWrap.style.display = type === 'custom' ? '' : 'none';
+            textWrap.style.display = type === '' ? 'none' : '';
+            textInput.disabled = type === '';
 
             if (type === 'internal') {
                 hidden.value = internalSelect.value;

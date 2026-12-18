@@ -20,6 +20,7 @@ class Popup extends Model
         'mobile_image',
         'link',
         'link_type',
+        'link_text',
         'active'
     ];
 
@@ -77,6 +78,11 @@ class Popup extends Model
 
         if ($link === '' || $link === '#') {
             return '';
+        }
+
+        $customLabel = trim((string) ($this->link_text ?? ''));
+        if ($customLabel !== '') {
+            return $customLabel;
         }
 
         if ($this->effectiveLinkType() === self::LINK_INTERNAL) {

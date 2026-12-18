@@ -1,3 +1,19 @@
+@if(count($popups))
+<style>
+    .site-popup-modal .site-popup-dialog { max-height: calc(100vh - 1.5rem); margin: 0.75rem auto; }
+    .site-popup-modal .modal-content { max-height: calc(100vh - 1.5rem); display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 14px; background: #fffdf9; }
+    .site-popup-modal .modal-header { flex-shrink: 0; padding: 12px 16px 0; border: 0; }
+    .site-popup-modal .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 16px 16px; }
+    .site-popup-modal .site-popup-footer { flex-shrink: 0; position: sticky; bottom: 0; z-index: 2; background: #fffdf9; border-top: 1px solid #dcd6cb; padding: 12px 16px; }
+    .site-popup-modal .site-popup-btn { min-width: 180px; max-width: 100%; }
+    .site-popup-modal .site-popup-img { max-width: 100%; height: auto; }
+    @media (max-width: 575.98px) {
+        .site-popup-modal .site-popup-dialog { margin: 0.5rem; max-height: calc(100vh - 1rem); }
+        .site-popup-modal .modal-content { max-height: calc(100vh - 1rem); border-radius: 12px; }
+        .site-popup-modal .site-popup-btn { width: 100%; }
+    }
+</style>
+@endif
 @foreach($popups as $popup)
     @php
         $popupLink = $popup->resolvedLink();
@@ -6,7 +22,7 @@
     @endphp
     <!-- Bootstrap modal for popup {{ $popup->id }} -->
     <div class="modal fade site-popup-modal" id="sitePopupModal{{ $popup->id }}" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg site-popup-dialog">
             <div class="modal-content">
                 <div class="modal-header border-0">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -26,8 +42,8 @@
                     </picture>
                 </div>
                 @if($popupLink !== '' && $popupButtonLabel !== '')
-                <div class="modal-footer justify-content-center border-0">
-                    <a href="{{ $popupLink }}" target="{{ $popupInternal ? '_self' : '_blank' }}" class="btn btn-primary">{{ $popupButtonLabel }}</a>
+                <div class="modal-footer site-popup-footer justify-content-center border-0">
+                    <a href="{{ $popupLink }}" target="{{ $popupInternal ? '_self' : '_blank' }}" class="btn btn-primary site-popup-btn">{{ $popupButtonLabel }}</a>
                 </div>
                 @endif
             </div>

@@ -23,7 +23,7 @@
                     </div>
                 </div>
 
-                @include('admin.popup._link_fields', ['linkType' => old('link_type', ''), 'link' => old('link', '')])
+                @include('admin.popup._link_fields', ['linkType' => old('link_type', ''), 'link' => old('link', ''), 'linkText' => old('link_text', '')])
 
                 <div class="col-md-4">
                     <div class="form-group">

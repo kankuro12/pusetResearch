@@ -2,6 +2,7 @@
     @php
         $popupLink = $popup->resolvedLink();
         $popupInternal = $popup->effectiveLinkType() === \App\Models\Popup::LINK_INTERNAL;
+        $popupButtonLabel = $popup->buttonLabel();
     @endphp
     <!-- Bootstrap modal for popup {{ $popup->id }} -->
     <div class="modal fade site-popup-modal" id="sitePopupModal{{ $popup->id }}" tabindex="-1" aria-hidden="true">
@@ -24,9 +25,9 @@
                         @endif
                     </picture>
                 </div>
-                @if($popupLink !== '')
+                @if($popupLink !== '' && $popupButtonLabel !== '')
                 <div class="modal-footer justify-content-center border-0">
-                    <a href="{{ $popupLink }}" target="{{ $popupInternal ? '_self' : '_blank' }}" class="btn btn-primary">Go to link</a>
+                    <a href="{{ $popupLink }}" target="{{ $popupInternal ? '_self' : '_blank' }}" class="btn btn-primary">{{ $popupButtonLabel }}</a>
                 </div>
                 @endif
             </div>

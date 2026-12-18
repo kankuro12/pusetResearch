@@ -137,6 +137,7 @@ class ManualController extends Controller
                     ['Add popup', 'Upload desktop and mobile images, choose link type (No link by default, Internal page, or Custom URL), enter the link if needed, and set Active.'],
                     ['Internal popup links', 'Choose from Home, About, Policy, Contact, Guidelines, Archive, Team, Login, or Register. Internal links open in the same tab.'],
                     ['Custom popup links', 'Enter a valid http(s) URL or a local path starting with /. Custom links open in a new tab.'],
+                    ['Popup button text', 'The popup button text follows the destination automatically: internal pages use descriptive labels (for example Create an account or Read author guidelines), and custom URLs show Visit followed by the website address.'],
                     ['Edit popup', 'Change images, link type/value, or active state.'],
                     ['Delete popup', 'Remove the popup and rerender the cached popups.'],
                 ],

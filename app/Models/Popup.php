@@ -69,6 +69,42 @@ class Popup extends Model
     }
 
     /**
+     * Human-friendly button label for the popup's call to action.
+     */
+    public function buttonLabel(): string
+    {
+        $link = trim((string) ($this->link ?? ''));
+
+        if ($link === '' || $link === '#') {
+            return '';
+        }
+
+        if ($this->effectiveLinkType() === self::LINK_INTERNAL) {
+            $labels = [
+                '/' => 'Visit homepage',
+                '/about' => 'About the journal',
+                '/policy' => 'Read publication policy',
+                '/contact' => 'Contact the journal',
+                '/guidelines' => 'Read author guidelines',
+                '/archive' => 'Browse the archive',
+                '/team' => 'Meet the editorial team',
+                '/login' => 'Sign in',
+                '/register' => 'Create an account',
+            ];
+
+            return $labels[$link] ?? 'Visit page';
+        }
+
+        $host = parse_url($link, PHP_URL_HOST);
+        if (!empty($host)) {
+            $host = preg_replace('/^www\./i', '', $host);
+            return 'Visit ' . $host;
+        }
+
+        return 'Learn more';
+    }
+
+    /**
      * Effective link type, inferring a value for legacy rows without one.
      */
     public function effectiveLinkType(): string
